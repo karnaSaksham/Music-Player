@@ -1,0 +1,119 @@
+<html>
+	<head>
+		<title> Saksham Karna </title>
+	</head>
+	<body>
+		<h1>My music player </h1>
+
+
+
+		<div class="player">
+			<input type="file" id="fileInput" accept="audio/*">
+			<h1></h1>
+			<audio id="audioPlayer" controls></audio>
+			<p id="songName">No songs selected</p>
+
+			<div class="controls">
+				<button id="play">Play</button>
+				<button id="pause">Pause</button>
+				<button id="stop">Stop</button>
+
+			</div>	
+		</div>	
+		<style type="text/css">
+			h1 {
+				color :blue;
+				font-size: 35;
+				font-family: sans-serif;
+			}
+			body {
+				background-color: skyblue;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				flex-direction: column;
+			}
+			.player {
+				width : 420px;
+				height : 420px;
+				display: flex;
+				gap: 10px;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				box-shadow: 10px;
+				background-color: blue;
+				border-radius: 25px;
+				box-shadow: 5px 5px 5px 2px blue;
+			}
+			#songName {
+				color: limegreen;
+				font-size: 23;
+				font-family: sans-serif;
+				font-weight: bold;
+			}
+			#fileInput {
+				background-color: skyblue;
+				font-size: 20;
+				font-family: sans-serif;
+				color: blue;
+				border-radius: 20px;
+
+			}
+			#audioPlayer {
+				background-color: blue;
+			}
+			.controls {
+				display: flex;
+				gap:10px;
+			}
+			.controls button {
+				border-radius: 50px;
+				font-size: 24px;
+				border: none;
+				padding: 10px;
+				cursor: pointer;
+				color: blue;
+				background-color: skyblue;
+				font-weight: bold;
+				transition: all 0.3sec ease;
+			}
+			.controls button:hover {
+				background-color: lightblue;
+				transform: scale(1.05);
+			}
+
+			.controls button:active {
+				transform: scale(0.95);
+			}
+
+		</style>
+		<script type="text/javascript">
+			const Inputfile = document.getElementById('fileInput');
+			const Audioplayer = document.getElementById('audioPlayer');
+			const NameOfThe_song = document.getElementById('songName');
+
+			Inputfile.addEventListener('change', function(e) {
+				const file = e.target.files[0];
+				if(file) {
+					const url = URL.createObjectURL(file);
+					Audioplayer.src = url;
+					NameOfThe_song.textContent = file.name;
+				}			
+			});
+
+			const playbtn = document.getElementById('play');
+			const pausebtn =document.getElementById('pause');
+			const stopbtm = document.getElementById('stop');
+
+
+			playbtn.addEventListener('click', () => Audioplayer.play());
+			pausebtn.addEventListener('click', () => Audioplayer.pause());
+			stopbtm.addEventListener('click', () => {
+				Audioplayer.pause();
+				Audioplayer.currentTime = 0;
+			})
+			
+		</script>
+	</body>
+</html>
